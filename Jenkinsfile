@@ -1,34 +1,16 @@
 pipeline{
     agent{
-        label "node"
-    }
-    stages{
-        stage("A"){
+        stages{
+             stage("Deploy"){
             steps{
-                echo "========executing A========"
-            }
-            post{
-                always{
-                    echo "========always========"
-                }
-                success{
-                    echo "========A executed successfully========"
-                }
-                failure{
-                    echo "========A execution failed========"
-                }
+                bat '''
+                 echo "========deploying========"
+                 start /B python userresource.py   
+                '''
             }
         }
-    }
-    post{
-        always{
-            echo "========always========"
-        }
-        success{
-            echo "========pipeline executed successfully ========"
-        }
-        failure{
-            echo "========pipeline execution failed========"
         }
     }
+        
+            
 }
